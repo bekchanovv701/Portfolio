@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oybek Bekchanov — Fullstack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #03060c;
+      --bg-card: rgba(10, 18, 34, 0.72);
+      --text-main: #f4f7fb;
+      --text-muted: #95a3b8;
+      --blue-glow: #1d7bff;
+      --blue-bright: #45a2ff;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+    }
+
+    body.light-theme {
+      --bg-dark: #eef3fb;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --text-main: #0b1324;
+      --text-muted: #475569;
+      --border-subtle: rgba(11, 19, 36, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 72% 45%, rgba(24, 119, 255, 0.24), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(14, 92, 224, 0.18), transparent 45%),
+        var(--bg-dark);
+    }
+
+    .wave-arc {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      pointer-events: none;
+    }
+
+    .wave-1 {
+      width: 1100px;
+      height: 520px;
+      right: -140px;
+      top: 120px;
+      transform: rotate(-22deg);
+      border-top-color: rgba(66, 165, 255, 0.75);
+      box-shadow: 0 -10px 35px rgba(29, 123, 255, 0.45);
+    }
+
+    .wave-2 {
+      width: 1250px;
+      height: 620px;
+      right: -220px;
+      top: 180px;
+      transform: rotate(-16deg);
+      border-top-color: rgba(29, 123, 255, 0.45);
+      filter: blur(1px);
+    }
+
+    .wave-bottom {
+      width: 1400px;
+      height: 420px;
+      left: -180px;
+      bottom: -240px;
+      transform: rotate(10deg);
+      border-top-color: rgba(66, 165, 255, 0.7);
+      box-shadow: 0 -8px 30px rgba(29, 123, 255, 0.4);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(3, 6, 12, 0.45);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    body.light-theme header {
+      background: rgba(238, 243, 251, 0.65);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 86px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 0.92rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, #1b6ef3, #0c47b7);
+      box-shadow: 0 0 24px rgba(29, 123, 255, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: rotate(20deg);
+      border-color: var(--blue-bright);
+    }
+
+    .talk-btn {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(69, 162, 255, 0.55);
+      background: rgba(15, 35, 70, 0.45);
+      box-shadow: 0 0 18px rgba(29, 123, 255, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .talk-btn:hover {
+      background: rgba(29, 123, 255, 0.22);
+      box-shadow: 0 0 24px rgba(29, 123, 255, 0.5);
+    }
+
+    .hero {
+      min-height: calc(100vh - 86px);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 40px;
+      padding: 36px 0 64px;
+      position: relative;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(69, 162, 255, 0.45);
+      background: rgba(11, 27, 56, 0.55);
+      color: #d8e8ff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+      box-shadow: 0 0 20px rgba(29, 123, 255, 0.2);
+    }
+
+    .role-badge span {
+      color: var(--blue-bright);
+      font-weight: 700;
+    }
+
+    h1.hero-title {
+      font-size: clamp(2.8rem, 5.5vw, 4.7rem);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .title-first {
+      display: block;
+      background: linear-gradient(180deg, #ffffff 15%, #9cb0c9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title-last,
+    .title-third {
+      display: block;
+      background: linear-gradient(90deg, #1d7bff 0%, #6cb8ff 48%, #c7d6ea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: clamp(1.1rem, 2vw, 1.55rem);
+      font-weight: 500;
+      color: #dce6f5;
+      margin-bottom: 22px;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+
+    .tagline .tech-highlight {
+      color: var(--blue-bright);
+      font-weight: 600;
+    }
+
+    .tagline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue-bright), transparent);
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 30px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .btn-primary {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #27b0ff 0%, #1868ff 100%);
+      box-shadow: 0 8px 28px rgba(29, 123, 255, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(29, 123, 255, 0.65);
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(14, 22, 38, 0.6);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue-bright);
+      background: rgba(29, 123, 255, 0.12);
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-right: 28px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .stat-icon {
+      font-size: 1.45rem;
+      color: var(--blue-bright);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .emblem-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 430px;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      border: 1px solid rgba(110, 185, 255, 0.35);
+      box-shadow: inset 0 0 35px rgba(29, 123, 255, 0.25), 0 0 40px rgba(29, 123, 255, 0.2);
+    }
+
+    .orbit-ellipse {
+      position: absolute;
+      width: 470px;
+      height: 240px;
+      border-radius: 50%;
+      border: 2px solid rgba(72, 168, 255, 0.55);
+      transform: rotate(-28deg);
+      box-shadow: 0 0 25px rgba(29, 123, 255, 0.45);
+      animation: floatOrbit 7s ease-in-out infinite;
+    }
+
+    @keyframes floatOrbit {
+      0%, 100% { transform: rotate(-28deg) translateY(0px); }
+      50% { transform: rotate(-25deg) translateY(-10px); }
+    }
+
+    .star-svg {
+      width: 265px;
+      height: 265px;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 0 28px rgba(45, 145, 255, 0.55));
+      transition: transform 0.4s ease;
+    }
+
+    .emblem-stage:hover .star-svg {
+      transform: scale(1.04) rotate(4deg);
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0 28px;
+    }
+
+    .scroll-hint {
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+
+    .mouse-icon {
+      width: 22px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    .mouse-wheel {
+      width: 3px;
+      height: 7px;
+      border-radius: 999px;
+      background: #ffffff;
+      animation: wheelScroll 1.6s infinite;
+    }
+
+    @keyframes wheelScroll {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(110, 185, 255, 0.35);
+      background: rgba(10, 20, 38, 0.75);
+      color: var(--text-main);
+      text-decoration: none;
+      display: grid;
+      place-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .social-btn:hover {
+      border-color: var(--blue-bright);
+      background: rgba(29, 123, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .social-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    section.content-section {
+      padding: 88px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 36px;
+      line-height: 1.65;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--blue-bright);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 32px;
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 24px;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta-group,
+      .stats-row {
+        justify-content: center;
+      }
+      .tagline::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .nav-links {
+        display: none;
+      }
+      .emblem-stage {
+        min-height: 320px;
+      }
+      .orbit-ring {
+        width: 280px;
+        height: 280px;
+      }
+      .orbit-ellipse {
+        width: 340px;
+        height: 170px;
+      }
+      .star-svg {
+        width: 195px;
+        height: 195px;
+      }
+      .hero-bottom {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="wave-arc wave-1"></div>
+    <div class="wave-arc wave-2"></div>
+    <div class="wave-arc wave-bottom"></div>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+          <path
+            d="M50 4 C54 34, 66 46, 96 50 C66 54, 54 66, 50 96 C46 66, 34 54, 4 50 C34 46, 46 34, 50 4 Z"
+            fill="url(#miniGrad)"
+          />
+          <defs>
+            <linearGradient id="miniGrad" x1="0" y1="0" x2="100" y2="100">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="50%" stop-color="#6cb8ff" />
+              <stop offset="100%" stop-color="#1d7bff" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>OYBEK BEKCHANOV</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" type="button" title="Toggle theme" aria-label="Toggle theme">☀</button>
+        <a href="https://t.me/bkchnv701" target="_blank" rel="noreferrer" class="talk-btn">Let's Talk →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div>
+        <div class="role-badge">
+          <span></></span> Fullstack Developer
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-first">Oybek</span>
+          <span class="title-last">Bekchanov</span>
+          <span class="title-third">Sharofiddinovich</span>
+        </h1>
+
+        <p class="tagline">
+          Creative Mind. Modern <span class="tech-highlight">Technology.</span>
+        </p>
+
+        <p class="hero-desc">
+          I'm a passionate Fullstack Developer, focused on building modern, fast and scalable web applications.
+        </p>
+
+        <div class="cta-group">
+          <a href="#skills" class="btn-primary">🚀 View My Skills →</a>
+          <a href="#contact" class="btn-secondary" id="downloadCvBtn">Download CV</a>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-icon">📅</div>
+            <div>
+              <div class="stat-value">2020</div>
+              <div class="stat-label">Graduated</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">★</div>
+            <div>
+              <div class="stat-value">6+ Years</div>
+              <div class="stat-label">Experience</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">📶</div>
+            <div>
+              <div class="stat-value">B2</div>
+              <div class="stat-label">English Level</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="emblem-stage">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ellipse"></div>
+        <svg class="star-svg" viewBox="0 0 240 240" fill="none">
+          <defs>
+            <linearGradient id="metalLight" x1="20" y1="20" x2="210" y2="210" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f8fbff" />
+              <stop offset="45%" stop-color="#9cb4d1" />
+              <stop offset="100%" stop-color="#294873" />
+            </linearGradient>
+            <linearGradient id="metalBlue" x1="40" y1="180" x2="200" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1565ff" />
+              <stop offset="55%" stop-color="#7ec4ff" />
+              <stop offset="100%" stop-color="#e5f1ff" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M120 14 C128 84, 156 112, 226 120 C156 128, 128 156, 120 226 C112 156, 84 128, 14 120 C84 112, 112 84, 120 14 Z"
+            fill="url(#metalLight)"
+            opacity="0.95"
+          />
+          <path d="M120 14 C126 78, 145 102, 120 120 C95 102, 114 78, 120 14 Z" fill="#ffffff" opacity="0.7" />
+          <path
+            d="M226 120 C162 126, 138 145, 120 120 C138 95, 162 114, 226 120 Z"
+            fill="url(#metalBlue)"
+            opacity="0.85"
+          />
+          <circle cx="120" cy="120" r="14" fill="#081326" stroke="#89c8ff" stroke-width="2" />
+        </svg>
+      </div>
+    </section>
+
+    <div class="hero-bottom">
+      <a href="#about" class="scroll-hint">
+        <div class="mouse-icon">
+          <div class="mouse-wheel"></div>
+        </div>
+        <span>Scroll Down</span>
+      </a>
+
+      <div class="socials">
+        <a href="https://t.me/bkchnv701" target="_blank" rel="noreferrer" class="social-btn" title="Telegram" aria-label="Telegram">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M21.94 3.45a1.5 1.5 0 0 0-1.56-.24L2.88 10.1a1.5 1.5 0 0 0 .1 2.84l4.37 1.4 1.66 5.23a1.5 1.5 0 0 0 2.55.57l2.44-2.55 4.52 3.31a1.5 1.5 0 0 0 2.36-.9l2.6-14.2a1.5 1.5 0 0 0-.54-1.45ZM9.56 15.17l8.53-7.66-6.85 9.15-.33 3.04-1.35-4.53Z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://www.instagram.com/bekchanovv701/"
+          target="_blank"
+          rel="noreferrer"
+          class="social-btn"
+          title="Instagram"
+          aria-label="Instagram"
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <section id="about" class="content-section">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">
+        Since graduating in 2020 and gaining 6+ years of hands-on experience, I have designed and delivered reliable
+        frontend and backend systems with clear architecture and strong English communication (B2).
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Architecture & Speed</h3>
+          <p>Clean modular code, fast load times, and database queries optimized for high-traffic web products.</p>
+        </div>
+        <div class="card">
+          <h3>Product Mindset</h3>
+          <p>Turning complex business requirements into intuitive interfaces and dependable APIs.</p>
+        </div>
+        <div class="card">
+          <h3>Team Collaboration</h3>
+          <p>Comfortable working in agile teams, writing documentation, and collaborating with international clients.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="content-section">
+      <h2 class="section-title">Core Skills</h2>
+      <p class="section-subtitle">
+        Technologies I use daily to build end-to-end applications.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Frontend Engineering</h3>
+          <p>HTML5, CSS3, Modern JavaScript / TypeScript, React, Next.js, responsive UI & smooth animations.</p>
+        </div>
+        <div class="card">
+          <h3>Backend & APIs</h3>
+          <p>Node.js / Python / REST & GraphQL APIs, authentication, caching, and microservices.</p>
+        </div>
+        <div class="card">
+          <h3>Databases & DevOps</h3>
+          <p>PostgreSQL, MongoDB, Redis, Docker, Git/GitHub CI/CD, and cloud deployment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="content-section">
+      <div class="contact-box">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 8px;">Let's Build Something Great</h2>
+          <p class="section-subtitle" style="margin-bottom: 0;">
+            Open for fullstack roles, technical consulting, and freelance web application projects.
+          </p>
+        </div>
+        <a href="https://t.me/bkchnv701" target="_blank" rel="noreferrer" class="btn-primary">Message on Telegram →</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
